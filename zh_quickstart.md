@@ -310,7 +310,7 @@ ui后台 [http://localhost:8500/ui](http://localhost:8500/ui)
     
    ```xml
     <motan:service interface="com.weibo.motan.demo.service.YarService"
-       export="demoYar:8003" 
+       export="demoYar:8003" .../>
    ```
     
 具体配置见motan-demo模块
