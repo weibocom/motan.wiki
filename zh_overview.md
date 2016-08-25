@@ -13,6 +13,7 @@ Motan是一套高性能、易于使用的分布式远程服务调用(RPC)框架�
 * [快速入门](zh_quickstart)
     * [简单调用示例](zh_quickstart#简单调用示例)
     * [集群使用示例](zh_quickstart#集群使用示例)
+    * [其他调用示例](zh_quickstart#其他调用示例)
 * [用户指南](zh_userguide)
     * [基本介绍](zh_userguide#基本介绍)
     * [使用Motan](zh_userguide#使用motan)
@@ -21,5 +22,4 @@ Motan是一套高性能、易于使用的分布式远程服务调用(RPC)框架�
     * [性能测试](zh_userguide#性能测试)
 * 开发指南（编写中）
 * [常见问题](zh_faq)
-
 
