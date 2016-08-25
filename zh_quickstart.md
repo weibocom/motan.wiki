@@ -303,7 +303,7 @@ ui后台 [http://localhost:8500/ui](http://localhost:8500/ui)
 3、配置protocol的name="yar" 
 
    ```xml
-    <motan:protocol id="demoYar" name="yar"
+    <motan:protocol id="demoYar" name="yar" .../>
    ```
     
 4、配置service的export，使用yar协议提供服务
