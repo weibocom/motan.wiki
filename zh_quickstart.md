@@ -276,9 +276,11 @@ ui后台 [http://localhost:8500/ui](http://localhost:8500/ui)
 [maven]:https://maven.apache.org
 [gradle]:http://gradle.org
 
-##<a id="motan-yar"></a>提供[YAR](https://github.com/laruence/yar)协议服务
+## <a id="other"></a>其他调用示例
+
+###<a id="motan-yar"></a>提供YAR协议服务
     
-YAR协议是php的一个rpc扩展，motan框架可以提供yar协议的RPC服务
+[YAR](https://github.com/laruence/yar)协议是php的一个rpc扩展，motan框架可以提供yar协议的RPC服务
 1、引入motan-protocol-yar.jar
 
    ```xml
@@ -314,8 +316,8 @@ YAR协议是php的一个rpc扩展，motan框架可以提供yar协议的RPC服务
 具体配置见motan-demo模块
 YAR协议使用[yar-java](https://github.com/weibocom/yar-java)进行解析，java作为YAR client时可以直接使用
 
-##<a id="motan-annotation"></a>使用注解方式配置motan
-###server端配置
+###<a id="motan-annotation"></a>使用注解方式配置motan
+####server端配置
 
 1、声明Annotation用来指定需要解析的包名
 
@@ -393,7 +395,7 @@ YAR协议使用[yar-java](https://github.com/weibocom/yar-java)进行解析，ja
     
 server端详细配置请参考motan-demo模块
 
-###client端配置
+####client端配置
 1、声明Annotation、protocolConfig、RegistryConfig的配置bean。方式与server端配置类似。
 
 2、配置basicRefererConfig bean
