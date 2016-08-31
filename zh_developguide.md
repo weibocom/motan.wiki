@@ -39,6 +39,9 @@ Motan遵循Apache 2.0开源协议，我们欢迎所有人向Motan项目贡献代
 3. 代码格式请参考[Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)或已有的源文件，保持风格一致。
 4. 开发过程中如果遇到问题可以随时通过Issue与我们联系。
 
+## 如何更新Motan Wiki
+由于github wiki不提供pull request机制，我们在motan项目中放置了[wiki目录](https://github.com/weibocom/motan/tree/master/docs/wiki)，你可以提交pull request来修改这些文件，我们会将更新合并到wiki页面中。
+
 # 扩展机制
 ## 概述
 Motan框架基于扩展机制开发，增加新功能只需按照扩展机制实现对应的接口，甚至可以在不改造Motan代码本身的基础上增加新的功能。
