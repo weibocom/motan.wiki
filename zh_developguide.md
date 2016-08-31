@@ -52,7 +52,7 @@ Motan框架基于扩展机制开发，增加新功能只需按照扩展机制实
 * Registry 扩展服务发现机制，默认支持Zookeeper、Consul等服务发现机制
 * Transport 扩展通讯框架，默认使用Netty框架
 
-## 实现一个Motan插件
+## 编写一个Motan扩展
 
 1. 实现SPI扩展点接口
 2. 实现类增加注解
