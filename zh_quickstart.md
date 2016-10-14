@@ -366,7 +366,7 @@ YAR协议使用[yar-java](https://github.com/weibocom/yar-java)进行解析，ja
 3、service的实现类上添加@MotanService注解，注解的配置参数与xml配置方式的service标签一致。
 
    ```java
-    @MotanService(export = "8002")
+    @MotanService(export = "demoMotan:8002")
     public class MotanDemoServiceImpl implements MotanDemoService {
 
         public String hello(String name) {
