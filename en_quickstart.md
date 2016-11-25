@@ -19,19 +19,19 @@ The quick start gives very basic example of running server and client on the sam
     <dependency>
         <groupId>com.weibo</groupId>
         <artifactId>motan-core</artifactId>
-        <version>0.1.1</version>
+        <version>0.2.2</version>
     </dependency>
     <dependency>
         <groupId>com.weibo</groupId>
         <artifactId>motan-transport-netty</artifactId>
-        <version>0.1.1</version>
+        <version>0.2.2</version>
     </dependency>
     
     <!-- dependencies blow were only needed for spring-based features -->
     <dependency>
         <groupId>com.weibo</groupId>
         <artifactId>motan-springsupport</artifactId>
-        <version>0.1.1</version>
+        <version>0.2.2</version>
     </dependency>
     <dependency>
         <groupId>org.springframework</groupId>
