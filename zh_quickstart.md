@@ -453,7 +453,7 @@ client端详细配置请参考motan-demo模块
 
 ## <a id="opentracing"></a>使用OpenTracing
 
-Motan通过filter的SPI扩展机制支持OpenTracing[OpenTracing](http://opentracing.io)，可以支持任何实现了OpenTracing标准的trace实现。使用OpenTracing需要以下步骤。
+Motan通过filter的SPI扩展机制支持[OpenTracing](http://opentracing.io)，可以支持任何实现了OpenTracing标准的trace实现。使用OpenTracing需要以下步骤。
 
 1、引入filter-opentracing扩展
 
