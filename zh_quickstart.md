@@ -6,6 +6,7 @@
   - [其他调用示例](#其他调用示例)
     - [提供YAR协议服务](#提供YAR协议服务)
     - [使用注解方式配置motan](#使用注解方式配置motan)
+  - [使用OpenTracing](#使用OpenTracing)
 
 快速入门中会给出一些基本使用场景下的配置方式，更详细的使用文档请参考[用户指南](zh_userguide).
 
@@ -449,3 +450,22 @@ server端详细配置请参考motan-demo模块
    ```
     
 client端详细配置请参考motan-demo模块
+
+## <a id="opentracing"></a>使用OpenTracing
+
+Motan通过filter的SPI扩展机制支持OpenTracing[OpenTracing](http://opentracing.io)，可以支持任何实现了OpenTracing标准的trace实现。使用OpenTracing需要以下步骤。
+
+1、引入filter-opentracing扩展
+
+   ```xml
+    <dependency>
+        <groupId>com.weibo</groupId>
+        <artifactId>motan-protocol-yar</artifactId>
+        <version>0.2.3</version>
+    </dependency>
+   ```
+
+2、如果第三方trace工具声明了io.opentracing.Tracer的SPI扩展，直接引入第三方trace的jar包即可。如果第三方没有声明，则转第三步。
+
+3、自定义一个TracerFactory实现TracerFactory接口，通过getTracer()来获取不同tracer实现。设置OpenTracingContext的tracerFactory为自定义的TracerFactory即可。
+可以参考filter-opentracing模块src/test/java/com.weibo.api.motan.filter.opentracing.zipkin.demo包下的server端和client端实现。
