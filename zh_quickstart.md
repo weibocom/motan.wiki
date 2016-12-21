@@ -6,7 +6,7 @@
   - [其他调用示例](#其他调用示例)
     - [提供YAR协议服务](#提供YAR协议服务)
     - [使用注解方式配置motan](#使用注解方式配置motan)
-  - [使用OpenTracing](#使用OpenTracing)
+  - [使用OpenTracing](#使用opentracing)
 
 快速入门中会给出一些基本使用场景下的配置方式，更详细的使用文档请参考[用户指南](zh_userguide).
 
