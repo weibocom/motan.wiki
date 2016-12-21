@@ -1,10 +1,10 @@
 - [快速入门](#)
   - [简单调用示例](#简单调用示例)
   - [集群调用示例](#集群调用示例)
-    - [使用Consul作为注册中心](#使用Consul作为注册中心)
-    - [使用ZooKeeper作为注册中心](#使用Zookeeper作为注册中心)
+    - [使用Consul作为注册中心](#使用consul作为注册中心)
+    - [使用ZooKeeper作为注册中心](#使用zookeeper作为注册中心)
   - [其他调用示例](#其他调用示例)
-    - [提供YAR协议服务](#提供YAR协议服务)
+    - [提供YAR协议服务](#提供yar协议服务)
     - [使用注解方式配置motan](#使用注解方式配置motan)
   - [使用OpenTracing](#使用opentracing)
 
