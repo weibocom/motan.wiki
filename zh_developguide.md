@@ -19,22 +19,22 @@ Motan遵循Apache 2.0开源协议，我们欢迎所有人向Motan项目贡献代
 1. 所有Motan源文件头需要包含Apache 2.0协议：
 
     ```
-/*
- *  Copyright 2009-2016 Weibo, Inc.
- *
- *    Licensed under the Apache License, Version 2.0 (the "License");
- *    you may not use this file except in compliance with the License.
- *    You may obtain a copy of the License at
- *
- *        http://www.apache.org/licenses/LICENSE-2.0
- *
- *    Unless required by applicable law or agreed to in writing, software
- *    distributed under the License is distributed on an "AS IS" BASIS,
- *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- *    See the License for the specific language governing permissions and
- *    limitations under the License.
- */
-```
+    /*
+     *  Copyright 2009-2016 Weibo, Inc.
+     *
+     *    Licensed under the Apache License, Version 2.0 (the "License");
+     *    you may not use this file except in compliance with the License.
+     *    You may obtain a copy of the License at
+     *
+     *        http://www.apache.org/licenses/LICENSE-2.0
+     *
+     *    Unless required by applicable law or agreed to in writing, software
+     *    distributed under the License is distributed on an "AS IS" BASIS,
+     *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     *    See the License for the specific language governing permissions and
+     *    limitations under the License.
+     */
+    ```
 2. 代码注释及提交注释使用英文，并使用清晰的描述语句，提交Pull Request前请使用[git rebase](Using Git rebase)功能完善提交记录。
 3. 代码格式请参考[Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)或已有的源文件，保持风格一致。
 4. 开发过程中如果遇到问题可以随时通过Issue与我们联系。
@@ -61,16 +61,16 @@ Motan框架基于扩展机制开发，增加新功能只需按照扩展机制实
 2. 实现类增加注解
 
     ```
-@Spi(scope = Scope.SINGLETON)  //扩展加载形式，单例或多例
-@SpiMeta(name = "motan")  //name表示扩展点的名称，根据name加载对应扩展
-@Activation(sequence = 100) //同类型扩展生效顺序，部分扩展点支持。非必填
-```
+    @Spi(scope = Scope.SINGLETON)  //扩展加载形式，单例或多例
+    @SpiMeta(name = "motan")  //name表示扩展点的名称，根据name加载对应扩展
+    @Activation(sequence = 100) //同类型扩展生效顺序，部分扩展点支持。非必填
+    ```
 
 3. 增加SPI实现声明 
 ${classpath}/MATA-INF/services/${SPI interface fullname}文件中添加对应SPI接口实现类全名。
 可参照motan-core模块/MATA-INF/services/下的配置
 
 ## 示例插件
-```
-//TODO
-```
+    ```
+    //TODO
+    ```
