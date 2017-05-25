@@ -43,7 +43,7 @@
     <dependency>
         <groupId>org.springframework</groupId>
         <artifactId>spring-context</artifactId>
-        <version>RELEASE</version>
+        <version>4.2.4.RELEASE</version>
     </dependency>
    ```
 
