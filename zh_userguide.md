@@ -407,6 +407,7 @@ MotanSwitcherUtil.setSwitcherValue(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER, f
     修改配置文件application.properties，配置注册中心类型（zookeeper, consul）及注册中心地址，默认不使用数据库
     
     默认的登录用户及权限如下：
+
         管理员：用户名admin 密码admin
         访客：用户名guest 密码guest
     
