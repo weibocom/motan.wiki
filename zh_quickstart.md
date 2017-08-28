@@ -650,8 +650,7 @@ client端详细配置请参考motan-demo模块
     </servlet-mapping>
    ```
 
-此时如果使用rpc客户端，则需要注意contextpath配置：`<motan:protocol name="restful" contextpath="/serverContextPath/dispatcherServletUrlPattern" />`,
-假如服务端部署的ContextPath为`/myserver`,servlet的url-pattern为`/servlet/*`,则客户端的contextpath则应配置为`/myserver/servlet`
+推荐使用rpc进程方式
 
 
 ## <a id="opentracing"></a>使用OpenTracing
