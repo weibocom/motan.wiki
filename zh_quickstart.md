@@ -644,11 +644,11 @@ client端配置：
         <!-- 通用referer基础配置 -->
         <motan:basicReferer requestTimeout="1000" group="motan-demo-rpc" module="motan-demo-rpc"
                             application="myMotanDemo" protocol="restfulProtocol" registry="registry"
-                            id="motantestClientBasicConfig" />
+                            id="motanTestClientBasicConfig" />
     
         <!-- 使用 restful 协议-->
         <motan:referer id="restfulReferer" interface="com.weibo.motan.demo.service.RestfulService"
-                       basicReferer="motantestClientBasicConfig"/>
+                       basicReferer="motanTestClientBasicConfig"/>
    ```
 
 ##### 集成到java应用服务器中(如部署到tomcat中)
