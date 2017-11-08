@@ -10,6 +10,7 @@
     - [使用注解方式配置motan](#使用注解方式配置motan)
     - [使用Restful协议](#使用restful协议)
   - [使用OpenTracing](#使用opentracing)
+  - [与其他语言交互](#与其他语言交互)
 
 快速入门中会给出一些基本使用场景下的配置方式，更详细的使用文档请参考[用户指南](zh_userguide).
 
@@ -708,3 +709,11 @@ Motan通过filter的SPI扩展机制支持[OpenTracing](http://opentracing.io)，
 3、自定义一个TracerFactory实现TracerFactory接口，通过getTracer()来获取不同tracer实现。设置OpenTracingContext的tracerFactory为自定义的TracerFactory即可。
 
 可参考filter-opentracing模块src/test/java/com.weibo.api.motan.filter.opentracing.zipkin.demo包下的server端和client端实现。
+
+## <a id="interactive"></a>与其他语言交互
+
+Motan支持与其他语言版本进行交互，跨语言调用时，需要使用[motan2协议](https://github.com/weibocom/motan-go/wiki/zh_userguide#motan2协议)，并且需要使用能够进行跨语言交互的序列化方式。由于不同语言特点的不同，跨语言交互时需要在接口设计上进行tradeoff，尽量使用简单数据结构作为参数与返回值。一般以参数和返回值能够进行跨语言序列化与反序列化即可。
+
+Motan2协议可以支持不同序列化方式,序列化方式在不同语言实现中都为可扩展点，如果需要使用定制化的序列化方式，需要交互的语言同时拥有该序列化实现。目前[Motan-go](https://github.com/weibocom/motan-go)版本支持[simple序列化](https://github.com/weibocom/motan-go/wiki/zh_userguide#simple序列化)，一般接口建议使用此序列化方式，其他序列化方式在后续版本中也会逐步提供。
+
+一般在各版本的demo中使用的都是相同的服务声明，可以进行跨语言调用，后续会在单独的项目中提供各个语言的调用demo，请关注wiki的更新。
