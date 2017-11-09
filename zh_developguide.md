@@ -77,6 +77,7 @@ filter机制是在client端与server端请求处理是都会经过的过滤机�
 filter扩展的实现方式是通过上述的SPI扩展，使用中有如下问题需要注意。
 
 1、如何使扩展的filter生效。
+
 SPI扩展必须对应一个唯一的name，实际使用中通过name来加载扩展。一般扩展需要在配置中设置对应的name，然后自动加载。
 
 filter扩展默认是不生效的，加载filter的方式分为强制加载和指定加载。如果需要强制生效，可以通过配置@Activation来实现，MotanConstants.NODE_TYPE_SERVICE表示在server端强制生效，MotanConstants.NODE_TYPE_REFERER表示在client端强制生效。 强制生效情况下，不管任何service都会进行filter过滤。 配置样例如下：
