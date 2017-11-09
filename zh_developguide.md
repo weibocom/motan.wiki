@@ -70,7 +70,24 @@ Motan框架基于扩展机制开发，增加新功能只需按照扩展机制实
 ${classpath}/MATA-INF/services/${SPI interface fullname}文件中添加对应SPI接口实现类全名。
 可参照motan-core模块/MATA-INF/services/下的配置
 
+
+## 扩展Motan的filter
+
+filter机制是在client端与server端请求处理是都会经过的过滤机制，使用者可以通过filter来实现对请求的request和response进行定制化处理。
+filter扩展的实现方式是通过上述的SPI扩展，使用中有如下问题需要注意。
+
+1、如何使扩展的filter生效。
+SPI扩展必须对应一个唯一的name，实际使用中通过name来加载扩展。一般扩展需要在配置中设置对应的name，然后自动加载。
+
+filter扩展默认是不生效的，加载filter的方式分为强制加载和指定加载。如果需要强制生效，可以通过配置@Activation来实现，MotanConstants.NODE_TYPE_SERVICE表示在server端强制生效，MotanConstants.NODE_TYPE_REFERER表示在client端强制生效。 强制生效情况下，不管任何service都会进行filter过滤。 配置样例如下：
+
+```java
+@Activation(key = { MotanConstants.NODE_TYPE_SERVICE, MotanConstants.NODE_TYPE_REFERER })
+```
+
+如果只需要在某些service中生效，则可以直接通过在basicService或者service中配置 filter="filter_name"即可，其中的filter_name就是扩展filter中声明的@SpiMeta(name = "***")中name的值
+
+推荐通过配置方式使用filter，减少不必要的filter装载
+
 ## 示例插件
-    ```
-    //TODO
-    ```
+    请参考`com.weibo.api.motan.filter`包下的filter实现
