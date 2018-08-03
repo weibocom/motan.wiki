@@ -153,7 +153,7 @@ Motan 在集群负载均衡时，提供了多种方案，缺省为 ActiveWeight�
     ```
     <motan:protocol ... loadbalance="random"/>
     ```
-	随机，按权重设置随机概率。  
+	随机选择。  
 	在一个截面上碰撞的概率高，但调用量越大分布越均匀，而且按概率使用权重后也比较均匀，有利于动态调整提供者权重。
 
 - RoundRobin
@@ -162,7 +162,7 @@ Motan 在集群负载均衡时，提供了多种方案，缺省为 ActiveWeight�
     <motan:protocol ... loadbalance="roundrobin"/>
     ```
 
-    轮循，按公约后的权重设置轮循比率
+    轮循选择，调用比较均匀
 
 - LocalFirst
 
