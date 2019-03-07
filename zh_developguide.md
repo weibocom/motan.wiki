@@ -67,8 +67,8 @@ Motan框架基于扩展机制开发，增加新功能只需按照扩展机制实
     ```
 
 3. 增加SPI实现声明 
-${classpath}/MATA-INF/services/${SPI interface fullname}文件中添加对应SPI接口实现类全名。
-可参照motan-core模块/MATA-INF/services/下的配置
+${classpath}/META-INF/services/${SPI interface fullname}文件中添加对应SPI接口实现类全名。
+可参照motan-core模块/META-INF/services/下的配置
 
 
 ## 扩展Motan的filter
