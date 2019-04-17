@@ -146,7 +146,7 @@ Motan 在集群负载均衡时，提供了多种方案，缺省为 ActiveWeight�
     <motan:protocol ... loadbalance="activeWeight"/>
     ```
 	低并发度优先： referer 的某时刻的 call 数越小优先级越高  
-	由于 Referer List 可能很多，比如上百台，如果每次都要从这上百个 Referer 或者最低并发的几个，性能有些损耗，因此 random.nextInt(list.size()) 获取一个起始的 index，然后获取最多不超过 MAX_REFERER_COUNT 的状态是 isAvailable 的 referer 进行判断 activeCount.
+	由于 Referer List 可能很多，比如上百台，如果每次都要从这上百个 Referer 获得最低并发的几个，性能有些损耗，因此 random.nextInt(list.size()) 获取一个起始的 index，然后获取最多不超过 MAX_REFERER_COUNT 的状态是 isAvailable 的 referer 进行判断 activeCount.
 
 - Random
 
@@ -519,7 +519,7 @@ MotanSwitcherUtil.setSwitcherValue(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER, f
 - 在导航栏选择`操作记录查询`，进入操作记录查询
 
 ## 日志说明
-Motan会打印两种类型的日志，帮助运维人员监控系统状态。
+Motan会打印三种类型的日志，帮助运维人员监控系统状态。
 
 ### 请求类日志
 
