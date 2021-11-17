@@ -1,1 +1,1 @@
-Copyright 2009-2016 Weibo, Inc.
+Copyright 2009-2021 Weibo, Inc.
