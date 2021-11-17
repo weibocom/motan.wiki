@@ -15,6 +15,7 @@
         - [配置清单](#配置清单)
     - [常用功能介绍](#常用功能介绍)
         - [mock测试](#mock测试)
+        - [分组混打功能](#分组混打功能)
     - [运维及监控](#运维及监控)
         - [优雅的停止服务](#优雅的停止服务)
         - [管理后台](#管理后台)
@@ -118,7 +119,7 @@ Motan框架采用模块化设计，使用时可以按需依赖。目前的模块
 
 # 配置说明
 
-## 协议与连接（motan:protocol)
+## 协议与连接
 
 ### 介绍
 
@@ -228,7 +229,7 @@ Motan 在集群调用失败时，提供了两种容错方案，并支持自定�
 
 Injvm 协议是一个伪协议，它不开启端口，不发起远程调用，只在 JVM 内直接关联，但执行 Motan 的 Filter 链。
 
-## 注册中心与服务发现(motan:registry)
+## 注册中心与服务发现
 ### 介绍
 
 注册中心配置。用于配置注册中心的注册协议、地址端口、超时时间等。motan:registry包含以下常用属性：
@@ -271,7 +272,87 @@ or
 <motan:registry regProtocol="direct" name="directRegistry" address="192.168.1.2:8002,192.168.1.3:8002" />
 ```
 
-## 服务提供方(motan:service)
+### 使用MeshRegistry
+Mesh Registry是把[Motan Mesh](https://github.com/weibocom/motan-go)的Agent当作注册中心来使用的一种RPC姿势，通过Mesh Agent来提供服务的注册、发现能力。主要应用在Java Motan服务切换到Mesh服务的场景。
+
+使用Mesh Registry可以简单的通过更换Motan的registry配置，来方便的切换到Mesh体系，并且提供backup降级能力，可以支持手动、自动降级为非mesh的模式。
+
+Mesh Registy可以提供以下功能：
+
+- 动态注册、订阅能力
+- 手动、自动降级能力
+- agent存活探测能力
+
+#### 动态注册、订阅能力
+当Mesh Registry配置了`dynamic=true`参数时，支持通过 Mesh Agent进行动态服务注册、订阅。
+
+动态注册、订阅时，agent可以不用提前配置好对应服务，java服务在启动时，会调用agent的管理端口，动态进行服务的注册与订阅。
+动态注册、订阅的能力需要agent相应版本支持。如果agent不支持动态能力，则该功能无效。
+
+#### 手动、自动降级能力
+当Mesh Registry配置了proxy Registry时，能够支持降级能力，降级后将使用proxy registy注册、订阅能力。
+
+降级分为手动降级和自动降级，手动降级可以在任意时刻操作开关来回退到使用proxy registry的状态。自动降级则会开启针对agent的存活探测，当检测到agent不可用时，自动切换到使用proxy registry。
+
+自动降级只针对client侧使用，防止agent挂掉时，所有调用请求都失败带来的影响。server侧如果agent挂掉时，一般会触发client的熔断机制，因此不需要进行自动降级。
+
+#### agent存活探测能力
+与自动降级功能相配合，MeshRegistry支持对agent进行存活探测，探测的方式为针对agent 转发端口定期进行心跳请求探活，当心跳请求连续失败3次时会自动降级为使用proxy registry发现回来的服务节点。
+
+只有正确配置了proxy registry的情况下，才会开启agent存活探测。
+
+存活探测能力提供了单独的降级开关，降级后会认为agent持续可用，不会在进行心跳探测。
+
+#### Java项目使用MeshRegistry
+1、使用Mesh Registry 首先需要引入对应依赖。
+
+```xml
+        <dependency>
+            <groupId>com.weibo</groupId>
+            <artifactId>motan-registry-weibomesh</artifactId>
+            <version>1.1.10</version>
+        </dependency>
+```
+
+2、在Motan配置中增加Mesh Registry配置
+Mesh Registry的配置项中，regProtocol必须为`weibomesh`， address为mesh agent的转发端口。
+
+如果需要配置proxy registry，可以配置参数`proxyRegistry`值为被代理的registry的bean id。
+
+如果需要支持agent动态注册、订阅能力，可以配置参数`dynamic`值为true。
+
+3、在motan service或者referer中配置registry为上面配置 Mesh Registry。
+
+样例：
+```xml
+    <motan:registry regProtocol="vintage" id="ori_registry" name="registry" address="xxx.vintage.com:80"/>
+    <motan:registry regProtocol="weibomesh" id="mesh_registry" address="localhost:9981?copy=3&amp;mport=8002" proxyRegistry="ori_registry" dynamic="true"/>
+
+    <motan:referer id="motanDemoReferer" registry="mesh_registry" .../>
+    
+    <motan:service id="motanDemoService" registry="mesh_registry" .../>
+```
+
+#### 参数配置说明
+Mesh Registry配置项中，address参数中支持配置一些特定参数，这些参数会在Mesh registry中生效。
+
+包括xml中可以直接配置的`proxyRegistry`，`dynamic`参数也可以通过address 参数来进行设置，方便使用占位符方式配置的服务进行Mesh Registry切换。
+
+常用的参数有：
+- proxyRegistry：同配置项中的同名参数。指定backup时要使用的代理注册中心
+- dynamic：同配置项中的同名参数。为true时会通过agent管理端口动态注册、订阅服务。
+- mport：mesh agent的管理端口。未设置此参数时，Mesh Registry会使用默认的8002作为agent的管理端口。只有在agent使用非默认管理端口时需要配置此参数。
+- copy：使用agent 节点作为服务可用节点通知时，返回的agent节点副本数。默认值为3，即通过mesh registry订阅服务时，默认会通知给订阅Listener 3个agent节点URL。副本数量影响java服务于agent建立的连接数以及吞吐量。
+- fusingThreshold：client侧针对agent节点的熔断阈值。agent节点与一般的服务节点不同，一般agent节点副本数会比较少，当出现异常请求时，默认的10次熔断阈值并不适合，因此默认情况下会自动将agent节点熔断阈值调整为100，如果此值不满足业务需求时，可以通过这个参数进行配置。
+- filter：指定agent中代理的节点需要使用哪些filter。参数的值为af_加上agent中的filter的name。例如agent配置中，filter名为`accessLog`，则词参数配置的值应为`af_accessLog`。另外只有agent中支持的filter才能生效。
+- meshRegistryName：指定mesh agent配置中要使用的registry的名称。如果没有指定此参数，会用proxy registry的protocol、host、port来匹配
+
+#### 最佳实践
+1. 调试时可以使用动态注册、订阅能力，一般上线前建议在agent配置中配置好对应service，线上不使用动态注册、订阅能力。
+
+1. 如果需要使用动态注册、订阅时，agent中需要配置好对应的registry，agent目前暂不支持动态添加registry
+
+## 服务提供方
 ### 介绍
 定义提供给外部调用的接口，motan:service包含以下常用属性：
 
@@ -312,7 +393,7 @@ motan:service中的basicService属性用来标识引用哪个motan:basicService�
 
 
 
-## 服务调用方(motan:referer)
+## 服务调用方
 ### 介绍
 
 调用方对象，motan:referer包含以下常用属性：
@@ -386,6 +467,10 @@ ServiceMockFilter使用方式为
 3、配置motan:protocol 为SpiMeta中声明的名字，即name=your_mock_protocol，如果在client端mock，就在basicReferer或Referer中设置对应protocl；如果在server端mock，则在export中配置${mock协议的id}:port
 
 具体实现可以参考AbstractMockRpcProtocol类
+
+## 分组混打功能
+
+TBD
 
 # 运维及监控
 ## 优雅的停止服务
