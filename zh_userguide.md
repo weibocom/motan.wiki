@@ -334,7 +334,7 @@ Mesh Registry的配置项中，regProtocol必须为`weibomesh`， address为mesh
 ```
 
 #### 参数配置说明
-Mesh Registry配置项中，address参数中支持配置一些特定参数，这些参数会在Mesh registry中生效。
+Mesh Registry配置项中，address参数中支持配置一些特定参数，这些参数会在Mesh registry中生效。需要特别注意，当需要传递的参数中包括`,`、`&`、`;`等有特殊意义的字符时，需要进行url encode编码，比如`,`需要写成`%2C`。
 
 包括xml中可以直接配置的`proxyRegistry`，`dynamic`参数也可以通过address 参数来进行设置，方便使用占位符方式配置的服务进行Mesh Registry切换。
 
