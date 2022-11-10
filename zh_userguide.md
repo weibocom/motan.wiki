@@ -13,6 +13,7 @@
         - [服务提供方](#服务提供方)
         - [服务调用方](#服务调用方)
         - [配置清单](#配置清单)
+        - [全局配置文件](#全局配置文件)
     - [常用功能介绍](#常用功能介绍)
         - [mock测试](#mock测试)
         - [使用MeshRegistry](#使用MeshRegistry)
@@ -357,6 +358,10 @@ motan:referer中的basicService属性用来标识引用哪个motan:basicReferer�
 
 ## 配置清单
 详细内容请参考[配置清单](zh_configuration)
+
+## 全局配置文件
+
+从1.2.1版本后motan支持通过resource根路径下的`motan.properties`文件来设置一些全局级别的配置，motan内部主要用来指定全局开关的默认值。
 
 # 常用功能介绍
 
